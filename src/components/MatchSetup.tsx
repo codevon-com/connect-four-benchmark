@@ -43,7 +43,7 @@ export function MatchSetup({
           <button
             key={id}
             className={draft.includes('human') === !i ? 'active' : ''}
-            onClick={() => set(i ? [models[0].id, 'oracle'] : ['human', models[0].id])}
+            onClick={() => set(i ? [models[1]?.id ?? 'oracle', models[0].id] : ['human', models[0].id])}
           >
             {i ? 'Watch AI vs AI' : 'Play as human'}
           </button>

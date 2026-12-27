@@ -1,6 +1,12 @@
 export const en = {
   locale: 'en-US',
-  nav: { arena: 'Arena', leaderboard: 'Leaderboard', models: 'Models', methodology: 'Methodology' },
+  nav: {
+    arena: 'Arena',
+    duels: 'Duels',
+    leaderboard: 'Leaderboard',
+    models: 'Models',
+    methodology: 'Methodology',
+  },
   players: { oracle: 'Perfect Solver', human: 'Human', random: 'Random' },
   controls: {
     start: 'New match',

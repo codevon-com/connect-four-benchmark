@@ -5,6 +5,7 @@ import { Scatter } from '../components/Plots'
 
 const fields = {
   Model: (m: Model) => m.name,
+  Elo: (m: Model) => m.report.elo,
   'Created by': (m: Model) => m.report.creator,
   Category: (m: Model) => m.category,
   Parameters: (m: Model) => m.report.params,
@@ -22,7 +23,7 @@ export function Leaderboard({ models }: { models: Model[] }) {
   const [sort, setSort] = useState<Field>('Optimal'),
     [asc, direction] = useState(false)
   const choose = (key: Field) => {
-    direction(sort === key ? !asc : key !== 'Optimal')
+    direction(sort === key ? !asc : key !== 'Optimal' && key !== 'Elo')
     setSort(key)
   }
   const rows = models
@@ -78,6 +79,7 @@ export function Leaderboard({ models }: { models: Model[] }) {
                         {name} <ArrowUpRight size={14} />
                       </a>
                     </td>
+                    <td>{r.elo != null ? <a href="#duels">{Math.round(r.elo)}</a> : '—'}</td>
                     <td>{r.creator}</td>
                     <td>{category}</td>
                     <td>{num(r.params)}</td>
@@ -97,7 +99,8 @@ export function Leaderboard({ models }: { models: Model[] }) {
           </div>
           <p>
             {rows.filter((m) => !m.baseline).length} ranked entries. Baselines are shown for reference
-            and have no rank. Missing costs are unreported.
+            and have no rank. <a href="#duels">Compare Elo and replay duels ↗</a> Missing costs are
+            unreported.
           </p>
           <Scatter models={rows} />
         </>

@@ -26,6 +26,7 @@ export type Report = Omit<typeof report, 'shapes' | 'research' | 'elo'> & {
   shapes: Shape
   research: Record<string, string | number | string[] | null> & { trainingCostUSD: number | null }
   elo: number | null
+  selection?: string
 }
 export type Model = Entry & { report: Report }
 export type Move = { c: number; scores?: number[]; ms?: number }
@@ -75,3 +76,15 @@ export const pareto = (rows: Model[]) =>
             b.report.metrics.accuracy.rate > a.report.metrics.accuracy.rate),
       ),
   )
+
+export type Duel = {
+  pair: [string, string]
+  ratings: Record<string, number>
+  deltaCI: [number | null, number | null]
+  seed: number
+  starts: number
+  wins: Record<string, number>
+  draws: number
+  games: Match[]
+}
+export const shortName = (id: string, models: Model[]) => nameOf(id, models).replace(' Transformer', '')

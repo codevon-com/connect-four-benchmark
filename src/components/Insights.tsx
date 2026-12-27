@@ -1,5 +1,5 @@
 import { Activity, ChartColumn, History, TriangleAlert, ArrowUpRight } from 'lucide-react'
-import { type Model, type Move, nameOf, outcome, ms, mistake } from '../benchmark/catalog'
+import { type Model, type Move, shortName, outcome, ms, mistake } from '../benchmark/catalog'
 import { Board, columns } from '../game/board'
 import { distance, invalid } from '../solver'
 import { useEffect, useRef } from 'react'
@@ -32,7 +32,7 @@ export function Insights({
   go,
   saved,
 }: Props) {
-  const label = (i: number) => nameOf(pair[i % 2], models)
+  const label = (i: number) => shortName(pair[i % 2], models)
   const index = moves
     .slice(0, b.ply)
     .findLastIndex((m, i) => models.some((model) => model.id === pair[i % 2]) && mistake(m))

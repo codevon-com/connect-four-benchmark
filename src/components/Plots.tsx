@@ -128,11 +128,13 @@ export function Curve({ report: r }: { report: Report }) {
         </svg>
         {[1, epoch, r.epochs].map((v, i) => (
           <span key={i} className={'vertical ' + (i === 1 ? 'marker' : '')} style={{ left: x(v) + '%' }}>
-            <i>{v}</i>
+            <i>{i === 1 || Math.abs(x(v) - x(epoch)) > 8 ? v : ''}</i>
           </span>
         ))}
       </div>
-      <div className="axis">Epoch · selected {r.checkpoint} by minimum validation loss</div>
+      <div className="axis">
+        Epoch · selected {r.checkpoint} by {r.selection ?? 'minimum validation loss'}
+      </div>
     </section>
   )
 }

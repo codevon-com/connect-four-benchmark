@@ -16,7 +16,7 @@ import {
   Clock3,
 } from 'lucide-react'
 import { type Decision, type Player, loadNetwork, random, oracle, human } from '../players'
-import { nameOf, type Model, type Match, type Move, ms, num } from '../benchmark/catalog'
+import { nameOf, shortName, type Model, type Match, type Move, ms, num } from '../benchmark/catalog'
 import { Board, rng } from '../game/board'
 import { type Evaluation, useOracle } from '../solver/useOracle'
 import { Insights } from '../components/Insights'
@@ -35,12 +35,21 @@ function position(moves: Move[], ply: number) {
 function initial(models: Model[], games: Match[], query: URLSearchParams) {
   const p = query.get('p'),
     game = query.get('game')
-  const match = p == null ? games[game == null ? 1 : Number(game)] : undefined
+  const duel = query.get('duel')
+  const match =
+    p == null ? games[duel != null ? Number(duel) - 1 : game == null ? 1 : Number(game)] : undefined
+  const at = query.has('ply') ? Number(query.get('ply')) : null
   if (match)
     return {
       pair: match.pair,
       moves: build(match.seq, match),
-      ply: game === null ? Math.min(18, match.seq.length) : match.start.length,
+      ply:
+        at !== null && Number.isInteger(at)
+          ? Math.max(0, Math.min(match.seq.length, at))
+          : game === null && duel === null
+            ? Math.min(18, match.seq.length)
+            : match.start.length,
+      duel: duel == null ? null : Number(duel),
       record: true,
     }
   const pair: Pair = [query.get('red') || models[0].id, query.get('yellow') || 'oracle']
@@ -68,6 +77,7 @@ export function Arena({
   query: URLSearchParams
 }) {
   const [init] = useState(() => initial(models, games, query))
+  const duel = 'duel' in init ? init.duel : null
   const [pair, setPair] = useState<Pair>(init.pair)
   const [moves, setMoves] = useState<Move[]>(init.moves)
   const [ply, setPly] = useState(init.ply)
@@ -194,7 +204,7 @@ export function Arena({
       return
     }
     if (b.done) {
-      setPly(0)
+      setPly(duel && record ? games[duel - 1].start.length : 0)
       fall(false)
     }
     run(true)
@@ -213,7 +223,15 @@ export function Arena({
   }, [])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (setup || e.target instanceof HTMLSelectElement || e.metaKey || e.ctrlKey || e.altKey) return
+      if (
+        setup ||
+        e.target instanceof HTMLSelectElement ||
+        e.target instanceof HTMLInputElement ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey
+      )
+        return
       if (e.key === 'f') full()
       if (e.key === 'Escape') expand(false)
       if (e.key === 'ArrowLeft') go(ply - 1)
@@ -321,12 +339,14 @@ export function Arena({
                     <Disc side={i} />
                     <div>
                       <strong>
-                        {nameOf(id, models)}
+                        {shortName(id, models)}
                         <ChevronDown size={16} />
                       </strong>
                       <small>
                         {model
-                          ? num(model.report.params) + ' params'
+                          ? model.report.elo == null
+                            ? num(model.report.params) + ' params'
+                            : Math.round(model.report.elo) + ' Elo'
                           : id === 'oracle'
                             ? 'Exact search'
                             : id === 'human'
@@ -434,6 +454,29 @@ export function Arena({
               </button>
             </div>
           </div>
+          {record && duel && (
+            <label className="scrub">
+              Move {ply} / {moves.length}
+              <input
+                type="range"
+                aria-label="Replay position"
+                min="0"
+                max={moves.length}
+                value={ply}
+                onChange={(e) => go(+e.target.value)}
+              />
+            </label>
+          )}
+          {duel && record && (
+            <div className="duelNav">
+              <a href="#duels">← All duels</a>
+              <span>
+                Game #{duel} / {games.length}
+              </span>
+              <a href={'#arena?duel=' + (duel % 2 ? duel + 1 : duel - 1)}>Reverse colors</a>
+              <a href={'#arena?duel=' + ((duel % games.length) + 1)}>Next →</a>
+            </div>
+          )}
         </section>
         <Insights
           b={b}

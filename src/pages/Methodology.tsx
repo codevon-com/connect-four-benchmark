@@ -74,9 +74,12 @@ export function Methodology() {
         </p>
         <p>
           The training loss is the negative log of the total probability on all legal moves with the best
-          outcome. Validation loss selects the checkpoint. Already-lost positions contribute no learning
-          signal. The published test split is a reproducibility aid. Future official runs need a fresh
-          hidden holdout and a frozen submission before scoring.
+          outcome. The column transformer selects by validation loss. The spatial transformer compares
+          two runs by validation accuracy, breaking ties by loss. Already-lost boards add no policy
+          gradient. In the spatial run, an extra training-only readout learns immediate threats on both
+          sides, including on lost boards. It is removed before inference. The published test split is a
+          reproducibility aid. Future official runs need a fresh hidden holdout and a frozen submission
+          before scoring.
         </p>
         <h2>Scoring and safeguards</h2>
         <p>
@@ -95,16 +98,27 @@ export function Methodology() {
           Thirty seeded starts, ten per stage, are sampled among recoverable positions with no immediate
           win, at plies 4–34. Each opponent plays each start with both color assignments. A network can
           beat the Oracle from an inherited winning position. This does not contradict the empty-board
-          solution. The archive records the first lost opportunity. Elo is supplementary once at least
-          three competing networks and ten varied starts are available.
+          solution. The archive records the first lost opportunity. The separate head-to-head series uses
+          300 new boards, 100 per stage, with colors reversed for 600 games. We exclude all previous
+          splits and their reflections, immediate wins, double threats and starts with fewer than two
+          choices. Seed 729143 fixes the sample.
+        </p>
+        <h2>Head-to-head Elo</h2>
+        <p>
+          Each win earns one point and a draw earns half. For a two-player series, the Elo gap is 400 ×
+          log₁₀(s / (1 − s)), where s is the fraction of available points earned. Ratings sit equally far
+          above and below 1,500. Fitting all games at once removes match-order effects. The 95%
+          percentile interval resamples the 300 starting boards 5,000 times, keeping each color-reversed
+          pair together. The ratings describe this pairing and start distribution only. Oracle and random
+          controls are excluded. <a href="#duels">Browse the replays ↗</a>
         </p>
         <h2>Size and speed</h2>
         <p>
           Parallel operations, memory traffic and runtime overhead can make a small model slow. MACs
-          count dense projections and attention products. Solution size adds raw weights, shape and
-          architecture JSON, and the uncompressed inference source, including masking. No auxiliary
-          tables are used. Process RSS includes the host runtime. Million-decision time extrapolates from
-          measured throughput.
+          count dense projections, convolution kernels and attention products. Solution size adds raw
+          weights, shape and architecture JSON, and the uncompressed inference source, including masking.
+          No auxiliary tables are used. Process RSS includes the host runtime. Million-decision time
+          extrapolates from measured throughput.
         </p>
         <h2>Reproduce the baseline</h2>
         <p>

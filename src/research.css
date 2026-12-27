@@ -462,3 +462,330 @@ dd {
     font-size: 11px;
   }
 }
+.duels .titleRow,
+.archiveTitle,
+.filters,
+.barLabels,
+.duelNav,
+.scrub,
+.versus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.versus {
+  position: relative;
+}
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+.team1 {
+  align-items: flex-end;
+  text-align: right;
+}
+.versusText {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 500 15px var(--font-mono);
+  color: var(--muted);
+}
+.research .team a {
+  font-weight: 750;
+  font-size: clamp(14px, 1.6vw, 18px);
+  letter-spacing: -0.4px;
+}
+.research .team1 a,
+.barLabels b:last-child {
+  color: var(--yellow);
+}
+.team strong {
+  font: 650 38px var(--font-mono);
+  letter-spacing: -1.7px;
+}
+.team small {
+  font-size: 15px;
+  letter-spacing: 0;
+  color: #c0c7d2;
+}
+.team > span,
+.barLabels,
+.scores details p,
+.filters select,
+.duelNav,
+.scrub {
+  font-size: 13px;
+  color: #acb4c3;
+}
+.scorebar {
+  display: flex;
+  gap: 3px;
+  height: 11px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 22px 0 7px;
+}
+.scorebar span {
+  background: var(--mint);
+}
+.scorebar span:nth-child(2) {
+  background: #8992a3;
+}
+.scorebar span:last-child {
+  background: var(--yellow);
+}
+.barLabels b:first-child {
+  color: var(--mint);
+}
+.barLabels,
+.gameRow b,
+.pagination span,
+.scrub {
+  font-family: var(--font-mono);
+}
+.scores summary {
+  font-size: 13px;
+  color: #cacfd9;
+}
+.archiveTitle {
+  margin: 32px 0 17px;
+}
+.archiveTitle a,
+.gameRow .participant,
+.winner,
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.archiveTitle a {
+  font-size: 13px;
+}
+.filters {
+  margin-bottom: 16px;
+  justify-content: flex-start;
+}
+.filters button {
+  margin-left: auto;
+}
+.replayRows {
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+}
+.rowLabels,
+.gameRow {
+  display: grid;
+  grid-template-columns: 0.6fr 1fr 1.4fr 1.4fr 1.6fr 0.9fr 92px;
+  align-items: center;
+  padding: 13px 20px;
+  gap: 10px;
+  font-size: 13px;
+}
+.rowLabels {
+  background: #1d1f26;
+  font-weight: 650;
+  color: #b8bfcc;
+  font-size: 12px;
+}
+.gameRow {
+  border-top: 1px solid var(--edge);
+}
+.gameRow b,
+.gameRow small {
+  color: var(--muted);
+}
+.gameRow .secondary {
+  padding: 0 10px;
+  height: 33px;
+  font-size: 12px;
+  gap: 6px;
+}
+.gameRow svg {
+  width: 14px;
+}
+.pagination {
+  justify-content: center;
+  margin-top: 20px;
+  gap: 16px;
+}
+.pagination span {
+  font-size: 13px;
+}
+.duelNav,
+.scrub {
+  margin: 14px 0;
+  padding: 12px 18px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.duelNav a {
+  color: var(--mint);
+  font-weight: 650;
+}
+.scrub input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+@media (max-width: 1030px) {
+  .gameRow,
+  .rowLabels {
+    grid-template-columns: 0.6fr 1fr 1.4fr 1.4fr 1.65fr 0.9fr 76px;
+    padding: 10px 12px;
+    font-size: 11px;
+    gap: 6px;
+  }
+  .gameRow .participant,
+  .winner {
+    gap: 4px;
+  }
+}
+@media (max-width: 800px) {
+  .rowLabels {
+    display: none;
+  }
+  .gameRow {
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    font-size: 12px;
+    padding: 14px;
+  }
+  .gameRow b {
+    grid-area: 1/1;
+    font-size: 13px;
+  }
+  .gameRow > span:nth-child(2) {
+    grid-area: 1/2;
+  }
+  .gameRow .secondary {
+    grid-area: 1/3;
+    width: auto;
+  }
+  .gameRow .winner {
+    grid-area: 3/1/4/3;
+  }
+  .gameRow .firstMistake {
+    grid-area: 3/3;
+    justify-self: end;
+  }
+  .gameRow .participant:nth-child(3) {
+    grid-area: 2/1;
+  }
+  .gameRow .participant:nth-child(4) {
+    grid-area: 2/2/3/4;
+  }
+  .gameRow .participant {
+    color: #adb5c3;
+  }
+  .duels .intro {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+  .filters {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .filters select,
+  .filters button {
+    font-size: 11px;
+    height: 34px;
+  }
+  .filters button {
+    margin-left: 0;
+  }
+  .duelNav {
+    font-size: 11px;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  .team strong {
+    font-size: 26px;
+  }
+  .team > span,
+  .barLabels {
+    font-size: 11px;
+  }
+  .research .team a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 560px) {
+  .duels h1 {
+    font-size: 22px;
+  }
+  .versusText {
+    display: none;
+  }
+  .team > span {
+    font-size: 10px;
+  }
+  .team small {
+    font-size: 11px;
+  }
+  .team a {
+    max-width: 140px;
+  }
+  .filters .secondary {
+    flex: 1;
+    min-width: 130px;
+  }
+  .filters select {
+    flex-grow: 1;
+  }
+  .duelNav span {
+    order: -1;
+    width: 100%;
+  }
+  .duels .titleRow {
+    margin-bottom: 12px;
+  }
+  .duels .titleRow a {
+    padding-inline: 9px;
+  }
+  .research .gameRow .secondary {
+    font-size: 11px;
+  }
+}
+@media (max-width: 395px) {
+  nav a {
+    font-size: 11px;
+  }
+}
+.playArea .duelNav,
+.playArea .scrub {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0 0 16px;
+  font-size: 12px;
+}
+.playArea .scrub {
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+@media (max-width: 560px) {
+  .playArea .duelNav {
+    justify-content: space-between;
+  }
+  .playArea .duelNav span {
+    order: 0;
+    width: auto;
+    font-size: 10px;
+  }
+  .playArea .duelNav a {
+    font-size: 10px;
+  }
+  .playArea .duelNav,
+  .playArea .scrub {
+    gap: 6px;
+  }
+}

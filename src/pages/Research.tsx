@@ -44,6 +44,11 @@ export function Research(props: Props) {
             <a className="secondary" href={'#arena?p=&red=human&yellow=' + m.id}>
               Play against model
             </a>
+            {m.report.elo != null && (
+              <a className="secondary" href="#duels">
+                {Math.round(m.report.elo)} Elo · Replays
+              </a>
+            )}
           </div>
         </section>
       ))}
@@ -159,6 +164,11 @@ function ModelDetail(props: Props) {
           <Play />
           Play model
         </a>
+        {r.elo != null && (
+          <a className="secondary" href="#duels">
+            {Math.round(r.elo)} Elo · Replays
+          </a>
+        )}
         <a className="secondary" href={repo + '/blob/main/' + m.source}>
           <Code2 />
           Source

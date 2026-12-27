@@ -18,7 +18,7 @@ test('featured replay, error, undo, timeline, finish, restart, swap and share', 
   context,
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await page.goto('./')
+  await page.goto('./#arena?model=tiny&game=1&ply=18')
   await expect(counter(page)).toHaveText('18 / 42')
   await expect(page.locator('.highest em')).toHaveText('34%')
   await expect(page.locator('.evalGrid .win')).toHaveCount(4)
@@ -90,13 +90,13 @@ test('navigate categories, report, diagram, chart and saved matches', async ({ p
   await expect(page.locator('.empty')).toBeVisible()
   await button(page, 'Learned').click()
   await page.getByText('Parameters', { exact: true }).first().click()
-  await page.locator('td a').click()
-  await expect(page.getByRole('heading', { name: 'Tiny Transformer v0' })).toBeVisible()
+  await page.getByRole('link', { name: 'Column Transformer · 18,937', exact: true }).first().click()
+  await expect(page.getByRole('heading', { name: 'Column Transformer · 18,937' })).toBeVisible()
   await page.getByLabel('Training metric').selectOption('accuracy')
   await page.getByText('Parameters by layer').click()
   await expect(page.getByText('blocks.0.qkv')).toBeVisible()
   await page.getByLabel('Recorded match').selectOption('2')
-  await page.getByRole('link', { name: 'Replay' }).click()
+  await page.getByRole('link', { name: 'Replay', exact: true }).click()
   await expect(counter(page)).toHaveText('6 / 42')
   await page.getByRole('link', { name: 'Methodology' }).click()
   await expect(page.getByText('What the Oracle knows')).toBeVisible()
@@ -104,7 +104,15 @@ test('navigate categories, report, diagram, chart and saved matches', async ({ p
 for (const width of [360, 768, 820, 1440])
   test('responsive layout at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 })
-    for (const route of ['arena', 'leaderboard', 'models', 'model/tiny', 'methodology']) {
+    for (const route of [
+      'arena',
+      'duels',
+      'leaderboard',
+      'models',
+      'model/tiny',
+      'model/spatial',
+      'methodology',
+    ]) {
       await page.goto('./#' + route)
       await expect(page.locator('h1')).toBeVisible()
       await page.evaluate(() => document.fonts.ready)
@@ -121,3 +129,50 @@ for (const width of [360, 768, 820, 1440])
         ).toBe(true)
     }
   })
+
+test('compare ratings, filter fresh starts and navigate paired replays', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.getByLabel('Red player')).toHaveValue('tiny')
+  await expect(page.getByLabel('Yellow player')).toHaveValue('spatial')
+  await expect(page.locator('.players')).toContainText('1612 Elo')
+  await button(page, 'Step forward').click()
+  await expect(page.locator('.errorBox')).toContainText('Move 19 lost a forced win')
+  await page.getByRole('slider').focus()
+  await page.keyboard.press('ArrowLeft')
+  await expect(counter(page)).toHaveText('18 / 42')
+  await page.getByText('Reverse colors').click()
+  await expect(page.getByLabel('Red player')).toHaveValue('spatial')
+  await expect(counter(page)).toHaveText('13 / 42')
+  await page.getByText('← All duels').click()
+  await expect(page.locator('.team0')).toContainText('464 wins')
+  await expect(page.locator('.team1')).toContainText('1388')
+  await page.getByLabel('Replay page').selectOption('59')
+  await expect(page.getByLabel('Replay game 600')).toBeVisible()
+  await page.getByLabel('Starting stage').selectOption('Middle')
+  await expect(page.locator('.archiveTitle')).toContainText('200')
+  await page.getByLabel('Starting stage').selectOption('All')
+  await page.getByLabel('Winner').selectOption('draw')
+  await expect(page.locator('.archiveTitle')).toContainText('13')
+  await page.locator('.gameRow .secondary').first().click()
+  await page.getByLabel('Playback speed').selectOption('4')
+  await button(page, 'Play').click()
+  await expect(page.getByRole('status')).toHaveText('Draw', { timeout: 22000 })
+  await button(page, 'Replay').click()
+  await button(page, 'Pause').click()
+})
+test('spatial model plays live, both weights load, and its report links to the duel', async ({
+  page,
+}) => {
+  await page.goto('./#duels')
+  await page.getByRole('link', { name: 'New duel' }).click()
+  await expect(page.getByLabel('Red player')).toHaveValue('spatial')
+  await expect(page.getByLabel('Yellow player')).toHaveValue('tiny')
+  await page.getByLabel('Playback speed').selectOption('4')
+  await button(page, 'Play').click()
+  await expect(page.getByRole('status')).toHaveText(/wins|Draw/, { timeout: 30000 })
+  await page.getByRole('link', { name: 'Models', exact: true }).click()
+  await page.getByRole('link', { name: /Spatial Transformer/ }).click()
+  await expect(page.getByRole('heading', { name: 'Spatial Transformer · 9,149' })).toBeVisible()
+  await page.getByText('1612 Elo · Replays').click()
+  await expect(page.locator('.archiveTitle')).toContainText('600')
+})

@@ -1,9 +1,10 @@
 import { messages } from './i18n'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowUpRight, BookOpen, Boxes, Gamepad2, Trophy } from 'lucide-react'
-import { base, catalog, get, repo, type Match, type Model } from './benchmark/catalog'
+import { ArrowUpRight, BookOpen, Boxes, Gamepad2, Swords, Trophy } from 'lucide-react'
+import { base, catalog, get, repo, type Match, type Duel, type Model } from './benchmark/catalog'
 import { Arena } from './pages/Arena'
+import { Duels } from './pages/Duels'
 import { Research } from './pages/Research'
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/jetbrains-mono'
@@ -12,17 +13,18 @@ import './research.css'
 
 const nav = [
   ['arena', messages.nav.arena, Gamepad2],
+  ['duels', messages.nav.duels, Swords],
   ['leaderboard', messages.nav.leaderboard, Trophy],
   ['models', messages.nav.models, Boxes],
   ['methodology', messages.nav.methodology, BookOpen],
 ] as const
 function App({ models }: { models: Model[] }) {
   const [route, setRoute] = useState(location.hash.slice(1))
-  const [games, setGames] = useState<Match[]>([])
+  const [archive, setArchive] = useState<{ path: string; games: Match[]; duel?: Duel }>()
   const [error, fail] = useState(false)
   const [path, params] = route.split('?'),
     [page = 'arena', id] = path.split('/')
-  const query = new URLSearchParams(params)
+  const query = new URLSearchParams(params ?? (!page || page === 'arena' ? 'duel=92&ply=18' : ''))
   const section = page === 'model' ? 'models' : page || 'arena'
   const model = models.find((m) => m.id === (query.get('model') || id)) ?? models[0]
   useEffect(() => {
@@ -33,13 +35,20 @@ function App({ models }: { models: Model[] }) {
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
+  const series = section === 'duels' || (section === 'arena' && query.has('duel'))
+  const source = series ? 'results/duel.json' : model.games
+  const games = archive?.path === source ? archive.games : []
   useEffect(() => {
     let alive = true
-    setGames([])
     fail(false)
-    get<Match[]>(model.games)
-      .then((g) => {
-        if (alive) setGames(g)
+    get<Duel | Match[]>(source)
+      .then((data) => {
+        if (alive)
+          setArchive(
+            Array.isArray(data)
+              ? { path: source, games: data }
+              : { path: source, games: data.games, duel: data },
+          )
       })
       .catch(() => {
         if (alive) fail(true)
@@ -47,7 +56,7 @@ function App({ models }: { models: Model[] }) {
     return () => {
       alive = false
     }
-  }, [model])
+  }, [source])
   useEffect(() => {
     document.title =
       (page === 'model' ? model.name : (nav.find((x) => x[0] === section)?.[1] ?? 'Arena')) +
@@ -80,6 +89,12 @@ function App({ models }: { models: Model[] }) {
       </header>
       {error ? (
         <main role="alert">Results unavailable. Please reload.</main>
+      ) : section === 'duels' ? (
+        archive?.duel ? (
+          <Duels duel={archive.duel} models={models} />
+        ) : (
+          <main>Loading duels…</main>
+        )
       ) : section === 'arena' ? (
         games.length ? (
           <Arena key={route} models={models} games={games} query={query} />
