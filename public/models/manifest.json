@@ -1,7 +1,7 @@
 [
   {
     "id": "tiny",
-    "name": "Tiny Transformer v0",
+    "name": "Column Transformer · 18,937",
     "category": "Learned",
     "baseline": true,
     "description": "A small transformer trained from scratch on exact move labels. It reads all 42 cells once and assigns a logit to each column.",
@@ -20,5 +20,27 @@
     ],
     "encoding": "Tokens 0, 1 and 2 mean empty, own and opposing discs. Six bottom-up embeddings form one column. A linear map adds a learned column position. Each block uses four attention heads, residuals, layer normalization and a 64-unit ReLU feed-forward layer. The shared readout chooses the highest legal logit.",
     "training": "Sampled legal histories with exact labels. Trained on recoverable positions with random mirror augmentation."
+  },
+  {
+    "id": "spatial",
+    "name": "Spatial Transformer · 9,149",
+    "category": "Learned",
+    "baseline": true,
+    "description": "A spatial transformer that learns local patterns before comparing all seven columns with self-attention.",
+    "runtime": "spatial-transformer",
+    "source": "training/spatial.py",
+    "weights": "models/spatial.bin",
+    "results": "results/spatial.json",
+    "games": "results/spatial-games.json",
+    "decisions": "results/spatial-decisions.json.gz",
+    "diagram": [
+      "42 cells",
+      "4D embeddings",
+      "3 × 3 convolutions",
+      "2-head attention",
+      "7 logits"
+    ],
+    "encoding": "Each cell is empty, friendly or opposing. Three learned, zero-padded 3 × 3 convolutions with 16 channels and ReLU preserve board coordinates. A linear map compresses each column to 16 features. Learned positions, two-head attention, residual normalization and a 32-unit MLP feed one shared logit per column.",
+    "training": "Two runs shared the data, initialization and schedule. The selected run also predicted immediate threats for both colors through a training-only head. Validation accuracy selected the checkpoint."
   }
 ]

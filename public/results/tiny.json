@@ -810,7 +810,7 @@
     "trainingCostUSD": null,
     "discarded": null
   },
-  "elo": null,
+  "elo": 1387.942028130799,
   "oracle": {
     "wins": 2,
     "draws": 4,
@@ -822,18 +822,18 @@
     "losses": 5
   },
   "speed": {
-    "p50": 0.23749999999995453,
-    "p95": 0.2913340000000062,
-    "perSecond": 4077.6572168855414,
-    "millionSeconds": 245.2388582,
+    "p50": 0.22870900000009442,
+    "p95": 0.3072499999999536,
+    "perSecond": 4161.796206738172,
+    "millionSeconds": 240.28086679999998,
     "warmup": 500,
     "n": 5000,
     "batch": 1,
     "hardware": "Apple M1 Pro",
     "runtime": "Node v22.14.0 · V8 12.4.254.21-node.22",
-    "peakProcessBytes": 82558976,
-    "runtimeBytes": 3582,
+    "peakProcessBytes": 82067456,
+    "runtimeBytes": 3660,
     "configBytes": 905,
-    "solutionBytes": 80235
+    "solutionBytes": 80313
   }
 }

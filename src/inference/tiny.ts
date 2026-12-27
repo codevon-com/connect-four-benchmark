@@ -18,6 +18,7 @@ export function tiny(
   blob: ArrayBuffer,
   shapes: Shape,
   config: { dim: number; depth: number; heads: number; embedding: number },
+  stem?: (cells: Vec, w: Record<string, Vec>) => Vec,
 ) {
   const w = decode(blob, shapes)
   const { dim: d, depth, heads, embedding: e } = config
@@ -74,7 +75,7 @@ export function tiny(
     const cells = new Float32Array(42 * e)
     for (let i = 0; i < 42; i++)
       for (let j = 0; j < e; j++) cells[i * e + j] = w['cell.weight'][tokens[i] * e + j]
-    const x = dense(cells, 'column')
+    const x = dense(stem ? stem(cells, w) : cells, 'column')
     for (let i = 0; i < x.length; i++) x[i] += w['position.weight'][i]
     for (let i = 0; i < depth; i++) {
       const p = 'blocks.' + i + '.'

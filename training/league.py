@@ -1,5 +1,6 @@
 """Round robin runner. Players receive tokens and legality only, except for the referee."""
 import itertools
+import math
 import random
 import time
 from game import Board, CENTER, result
@@ -53,11 +54,18 @@ def league(positions, policies, seed=SEED, include_controls=False):
 
 
 def elo(games, k=16):
-    """Supplemental ratings, only for varied fields of three or more competing models."""
+    """A pooled two-player fit or sequential multi-player Elo. Controls do not count."""
     field = {p for g in games for p in g['pair']} - {'oracle','random'}
     pool = [g for g in games if set(g['pair']) <= field]
-    if len(field)<3 or len({g['start'] for g in pool})<10:
+    if len(field)<2 or len({g['start'] for g in pool})<10:
         return None
+    if len(field)==2:
+        a,b=sorted(field)
+        fraction=sum(.5 if g['winner'] is None else int(g['winner']==a) for g in pool)/len(pool)
+        if not 0 < fraction < 1:
+            return None  # No finite unregularized solution.
+        offset=200*math.log10(fraction/(1-fraction))
+        return {a:1500+offset,b:1500-offset}
     rating = dict.fromkeys(field,1500.)
     for game in pool:
         a,b = game['pair']

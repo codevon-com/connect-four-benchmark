@@ -82,3 +82,16 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(sample['blunder']['rate'],.5)
         self.assertEqual(sample['lost'],1)
         self.assertIsNone(elo(json.loads((RESULTS/'games.json').read_text())))
+
+    def test_duel(self):
+        from duel import starts, interval
+        series=json.loads((RESULTS/'duel.json').read_text())
+        games=series['games']
+        expected=starts()
+        self.assertEqual([g['start'] for g in games[::2]],expected)
+        self.assertEqual([g['start'] for g in games[1::2]],expected)
+        self.assertEqual(elo(games[::-1]),series['ratings'])
+        self.assertEqual(interval(games,series['pair'][0]),series['deltaCI'])
+        self.assertEqual(len({canonical(Board(s).tokens()) for s in expected}),300)
+        data=json.loads(gzip.decompress((RESULTS/'spatial-decisions.json.gz').read_bytes()))
+        self.assertEqual(metrics(data),json.loads((RESULTS/'spatial.json').read_text())['metrics'])

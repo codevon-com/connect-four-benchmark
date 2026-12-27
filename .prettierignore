@@ -1,3 +1,4 @@
 public
 output
 tests/parity.json
+tests/spatial-parity.json

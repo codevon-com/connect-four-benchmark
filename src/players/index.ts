@@ -1,3 +1,4 @@
+import { spatial } from '../inference/spatial'
 import { base, type Model } from '../benchmark/catalog'
 import { tiny, decide } from '../inference/tiny'
 import { bestColumn } from '../solver'
@@ -23,7 +24,10 @@ export const random: Player = {
     return { c, ms: performance.now() - t }
   },
 }
-const runtimes: Record<string, typeof tiny> = { 'column-transformer': tiny }
+const runtimes: Record<string, typeof tiny> = {
+  'column-transformer': tiny,
+  'spatial-transformer': spatial,
+}
 export async function loadNetwork(m: Model): Promise<Player> {
   const res = await fetch(base + m.weights)
   if (!res.ok) throw Error('Missing weights')
