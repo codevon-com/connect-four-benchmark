@@ -1,0 +1,15 @@
+[
+  {
+    "id":"tiny",
+    "name":"Tiny Transformer v0",
+    "category":"Learned",
+    "baseline":true,
+    "description":"A small transformer trained from scratch on exact move labels. It reads all 42 cells once and assigns a logit to each column.",
+    "runtime":"column-transformer",
+    "source":"training/model.py",
+    "weights":"models/tiny.bin",
+    "results":"results/tiny.json",
+    "games":"results/games.json",
+    "decisions":"results/decisions.json.gz"
+  }
+]
