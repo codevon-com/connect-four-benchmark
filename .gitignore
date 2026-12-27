@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+.*/__pycache__/
+__pycache__/
+.DS_Store
+dist/
+output/
+progress.md
+test-results/
+.playwright-cli/
+*.local
