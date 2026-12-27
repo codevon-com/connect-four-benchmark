@@ -1,15 +1,24 @@
 [
   {
-    "id":"tiny",
-    "name":"Tiny Transformer v0",
-    "category":"Learned",
-    "baseline":true,
-    "description":"A small transformer trained from scratch on exact move labels. It reads all 42 cells once and assigns a logit to each column.",
-    "runtime":"column-transformer",
-    "source":"training/model.py",
-    "weights":"models/tiny.bin",
-    "results":"results/tiny.json",
-    "games":"results/games.json",
-    "decisions":"results/decisions.json.gz"
+    "id": "tiny",
+    "name": "Tiny Transformer v0",
+    "category": "Learned",
+    "baseline": true,
+    "description": "A small transformer trained from scratch on exact move labels. It reads all 42 cells once and assigns a logit to each column.",
+    "runtime": "column-transformer",
+    "source": "training/model.py",
+    "weights": "models/tiny.bin",
+    "results": "results/tiny.json",
+    "games": "results/games.json",
+    "decisions": "results/decisions.json.gz",
+    "diagram": [
+      "42 cells",
+      "8D embeddings",
+      "7 × 32 columns",
+      "2 attention blocks",
+      "7 logits"
+    ],
+    "encoding": "Tokens 0, 1 and 2 mean empty, own and opposing discs. Six bottom-up embeddings form one column. A linear map adds a learned column position. Each block uses four attention heads, residuals, layer normalization and a 64-unit ReLU feed-forward layer. The shared readout chooses the highest legal logit.",
+    "training": "Sampled legal histories with exact labels. Trained on recoverable positions with random mirror augmentation."
   }
 ]

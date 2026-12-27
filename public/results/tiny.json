@@ -822,18 +822,18 @@
     "losses": 5
   },
   "speed": {
-    "p50": 0.2290840000000003,
-    "p95": 0.287290999999982,
-    "perSecond": 4216.229470036112,
-    "millionSeconds": 237.17874160000002,
+    "p50": 0.23749999999995453,
+    "p95": 0.2913340000000062,
+    "perSecond": 4077.6572168855414,
+    "millionSeconds": 245.2388582,
     "warmup": 500,
     "n": 5000,
     "batch": 1,
     "hardware": "Apple M1 Pro",
     "runtime": "Node v22.14.0 · V8 12.4.254.21-node.22",
     "peakProcessBytes": 82558976,
-    "runtimeBytes": 2999,
+    "runtimeBytes": 3582,
     "configBytes": 905,
-    "solutionBytes": 79652
+    "solutionBytes": 80235
   }
 }
